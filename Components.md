@@ -2,7 +2,7 @@
 
 - Smallest unit of K8s
 - It's a abstraction over container, so you only interact with the Kubernetes layer
-- Pod usually meant to run one app conatainer inside of it.
+- Pod usually meant to run one app container inside of it.
 - Each Pod gets its own IP address, so my app container can communicate with DB using the IP address.
 - New IP address on re-creation, which is inconvenient. However, to solve this problem, we have another component called Service.
 
@@ -14,4 +14,16 @@
 
 ## 3. Ingress:
 
-- 
+- Instead of Service, as mentioned, the request goes to Ingress and it does the forwarding then to the Service.
+
+## 4. ConfigMap:
+
+- It's a external configuration of application, so, even if we have to change your db endpoint, we don't need to rebuild your app.
+- As we don't want private information in ConfigMap, like db pass or user, we'll need anothe K8s component.
+
+## 5. Secret:
+
+- Is just like ConfigMap, but it's used to store secret data in base64 encode format.
+- It can be used as environment variables.
+
+
